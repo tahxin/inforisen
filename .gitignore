@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design source / exports (keep out of git)
+*.fig
+inforisen frontend task ( intern)/
+openfig-home/
+docs/qa/*.png
+docs/qa/*.webp
+scripts/.cache/
