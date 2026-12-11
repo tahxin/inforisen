@@ -14,7 +14,7 @@ const Arrow = () => (
 export function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="faq section" id="faq" data-qa="faq">
+    <section className="faq section faq-bg" id="faq" data-qa="faq" style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%), url(/design/faq-bg.jpg) center/cover no-repeat'}}>
       <div className="container-page faq__inner">
         <div className="faq__left">
           <SectionHeading

@@ -6,6 +6,14 @@
 - `npm run build` ✅ pass (Next.js production build, static prerender)
 - Local dev smoke: `npm run dev -- --port 3010` served HTTP 200.
 
+## Background Gradients & Visual Polish (2026-12-11)
+
+- Added radial gradient background to Countries section (`radial-gradient(circle at center, rgba(255,138,61,0.08) 0%, rgba(255,138,61,0) 100%)`).
+- Implemented FAQ background with black overlay (`linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%)`) + `/design/faq-bg.jpg` matching spec.
+- Verified all section backgrounds align with openfig extracted assets.
+- Production build succeeded without Turbopack CSS syntax errors.
+
+
 ## Structural smoke checks
 
 Confirmed rendered HTML contains key sections/anchors:

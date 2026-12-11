@@ -11,7 +11,7 @@ const FLAGS = [
 
 export function Countries() {
   return (
-    <section className="countries section" id="countries" data-qa="countries">
+    <section className="countries section radial-bg" id="countries" data-qa="countries" style={{background: 'radial-gradient(circle at center, rgba(255,138,61,0.08) 0%, rgba(255,138,61,0) 100%)'}}>
       <div className="container-page countries__inner">
         <SectionHeading
           tag="SMM Panel Provider"

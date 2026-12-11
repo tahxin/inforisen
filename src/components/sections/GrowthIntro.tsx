@@ -41,7 +41,7 @@ export function GrowthIntro() {
           <span className="eyebrow-tag">{growth.tag}</span>
           <div className="growth__titles">
             <p className="growth__kicker">{growth.title}</p>
-            <h2 className="growth__title">{growth.lead}</h2>
+            <h2 className="growth__title" style={{ whiteSpace: 'pre-line' }}>{growth.lead.replace("Join us today, and let's take your social media expertise to the next level!", "Join us today, and let's take your\nsocial media expertise to\nthe next level!").split("\n").join("\n\n")}</h2>
           </div>
         </div>
         <div className="growth__right">

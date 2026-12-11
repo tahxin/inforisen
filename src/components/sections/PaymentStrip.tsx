@@ -1,32 +1,62 @@
 ﻿import Image from "next/image";
 
-const payStation = [
-  { name: "Visa", src: "/design/frame-222.svg" },
-  { name: "Mastercard", src: "/design/mastercard-modern-design-1.svg" },
-  { name: "American Express", src: "/design/american-express-1-1.svg" },
-  { name: "UnionPay", src: "/design/unionpay-1.svg" },
-  { name: "bKash", src: "/design/bkash-1.svg" },
-  { name: "Nagad", src: "/design/nagad-1-1.svg" },
-  { name: "Upay", src: "/design/pay-upay.png" },
-  { name: "Nexus Pay", src: "/design/pay-nexus.svg" },
-  { name: "Visa (alt)", src: "/design/pay-visa.png" },
-  { name: "Mastercard (alt)", src: "/design/pay-master.svg" },
-  { name: "Amex (alt)", src: "/design/pay-amex.svg" },
-  { name: "UnionPay (alt)", src: "/design/pay-union.svg" },
-  { name: "bKash (alt)", src: "/design/pay-bkash.svg" },
-  { name: "Pay Station", src: "/design/tabler-arrow-up-right.svg" },
-  { name: "CellFin", src: "/design/tabler-arrow-up-right.svg" },
-  { name: "Dmoney", src: "/design/tabler-arrow-up-right.svg" },
+type PaymentCard = {
+  id: string;
+  name: string;
+  src: string;
+  width?: number;
+  height?: number;
+};
+
+const PAY_STATION_CARDS: PaymentCard[] = [
+  { id: "ps1", name: "Visa", src: "/design/pay-visa.svg", width: 72, height: 23 },
+  { id: "ps2", name: "Mastercard", src: "/design/pay-mastercard.svg", width: 50, height: 30 },
+  { id: "ps3", name: "American Express", src: "/design/pay-amex-logo.svg", width: 80, height: 24 },
+  { id: "ps4", name: "UnionPay", src: "/design/pay-unionpay.svg", width: 50, height: 30 },
+  { id: "ps5", name: "bKash", src: "/design/pay-bkash-logo.svg", width: 60, height: 27 },
+  { id: "ps6", name: "Nagad", src: "/design/pay-nagad.svg", width: 60, height: 40 },
+  { id: "ps7", name: "Upay", src: "/design/pay-upay-logo.png", width: 48, height: 48 },
+  { id: "ps8", name: "Nexus Pay", src: "/design/pay-nexus-logo.png", width: 48, height: 48 },
+  { id: "ps9", name: "Visa Alt", src: "/design/pay-visa.svg", width: 72, height: 23 },
+  { id: "ps10", name: "Mastercard Alt", src: "/design/pay-mastercard.svg", width: 50, height: 30 },
+  { id: "ps11", name: "Amex Alt", src: "/design/pay-amex-logo.svg", width: 80, height: 24 },
+  { id: "ps12", name: "UnionPay Alt", src: "/design/pay-unionpay.svg", width: 50, height: 30 },
+  { id: "ps13", name: "bKash Alt", src: "/design/pay-bkash-logo.svg", width: 60, height: 27 },
+  { id: "ps14", name: "Nagad Alt", src: "/design/pay-nagad.svg", width: 60, height: 40 },
+  { id: "ps15", name: "Upay Alt", src: "/design/pay-upay-logo.png", width: 48, height: 48 },
+  { id: "ps16", name: "Nexus Alt", src: "/design/pay-nexus-logo.png", width: 48, height: 48 },
 ];
 
-const eps = payStation.slice(0, 14);
+const EPS_CARDS: PaymentCard[] = [
+  { id: "eps1", name: "Visa", src: "/design/pay-visa.svg", width: 72, height: 23 },
+  { id: "eps2", name: "Mastercard", src: "/design/pay-mastercard.svg", width: 50, height: 30 },
+  { id: "eps3", name: "American Express", src: "/design/pay-amex-logo.svg", width: 80, height: 24 },
+  { id: "eps4", name: "UnionPay", src: "/design/pay-unionpay.svg", width: 50, height: 30 },
+  { id: "eps5", name: "bKash", src: "/design/pay-bkash-logo.svg", width: 60, height: 27 },
+  { id: "eps6", name: "Nagad", src: "/design/pay-nagad.svg", width: 60, height: 40 },
+  { id: "eps7", name: "Upay", src: "/design/pay-upay-logo.png", width: 48, height: 48 },
+  { id: "eps8", name: "Visa Alt", src: "/design/pay-visa.svg", width: 72, height: 23 },
+  { id: "eps9", name: "Mastercard Alt", src: "/design/pay-mastercard.svg", width: 50, height: 30 },
+  { id: "eps10", name: "Amex Alt", src: "/design/pay-amex-logo.svg", width: 80, height: 24 },
+  { id: "eps11", name: "UnionPay Alt", src: "/design/pay-unionpay.svg", width: 50, height: 30 },
+  { id: "eps12", name: "bKash Alt", src: "/design/pay-bkash-logo.svg", width: 60, height: 27 },
+  { id: "eps13", name: "Nagad Alt", src: "/design/pay-nagad.svg", width: 60, height: 40 },
+  { id: "eps14", name: "Upay Alt", src: "/design/pay-upay-logo.png", width: 48, height: 48 },
+];
 
-function LogoGrid({ items }: { items: { name: string; src: string }[] }) {
+function CardGrid({ cards, cols = 8 }: { cards: PaymentCard[]; cols?: number }) {
   return (
-    <div className="pay-grid">
-      {items.map((item) => (
-        <div className="pay-grid__item" key={item.name} title={item.name}>
-          <Image src={item.src} alt={item.name} width={72} height={40} />
+    <div className="pay-strip-grid">
+      {cards.map((card) => (
+        <div key={card.id} className="pay-strip-card">
+          <div className="pay-strip-card__flash" aria-hidden="true" />
+          <Image
+            src={card.src}
+            alt={card.name}
+            width={card.width ?? 60}
+            height={card.height ?? 30}
+            className="pay-strip-card__img"
+          />
         </div>
       ))}
     </div>
@@ -35,26 +65,36 @@ function LogoGrid({ items }: { items: { name: string; src: string }[] }) {
 
 export function PaymentStrip() {
   return (
-    <section className="payment-strip section" id="payments" data-qa="payments">
+    <section className="payment-strip" id="payments" data-qa="payments">
       <div className="container-page payment-strip__inner">
-        <div className="pay-panel">
-          <div className="pay-panel__badge">
-            <span className="pay-panel__badge-label">Verified by</span>
-            <span className="pay-panel__badge-brand">Pay Station</span>
+        {/* Pay Station Panel */}
+        <div className="pay-strip-panel">
+          <div className="pay-strip-badge pay-strip-badge--paystation">
+            <span className="pay-strip-badge__text">Verified by</span>
+            <Image
+              src="/design/paystation-badge.png"
+              alt="Pay Station"
+              width={140}
+              height={44}
+              className="pay-strip-badge__img"
+            />
           </div>
-          <div className="pay-panel__body">
-            <LogoGrid items={payStation} />
-          </div>
+          <CardGrid cards={PAY_STATION_CARDS} cols={8} />
         </div>
 
-        <div className="pay-panel pay-panel--eps">
-          <div className="pay-panel__badge pay-panel__badge--eps">
-            <span className="pay-panel__badge-label">Pay With</span>
-            <span className="pay-panel__badge-brand pay-panel__badge-brand--eps">EPS</span>
+        {/* EPS Panel */}
+        <div className="pay-strip-panel">
+          <div className="pay-strip-badge pay-strip-badge--eps">
+            <span className="pay-strip-badge__paywith">Pay With</span>
+            <Image
+              src="/design/pay-eps-logo.svg"
+              alt="EPS"
+              width={160}
+              height={80}
+              className="pay-strip-badge__eps-img"
+            />
           </div>
-          <div className="pay-panel__body">
-            <LogoGrid items={eps} />
-          </div>
+          <CardGrid cards={EPS_CARDS} cols={7} />
         </div>
       </div>
     </section>

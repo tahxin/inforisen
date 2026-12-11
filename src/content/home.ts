@@ -211,9 +211,9 @@ export const testimonials = [
 ] as const;
 
 export const blogs = [
-  { date: "Sunday, 08 Mar 2026", title: "What is SMM Panel? Why SMM Panels are important in 2024?", excerpt: "In today's digital age, Social Media Marketing (SMM) is a fundamental part of any marketing strategy. A Social Media Marketing panel (SMM Panel) is a...", image: "/design/hero-image.webp" },
-  { date: "Sunday, 08 Mar 2026", title: "Buy the Best and Cheapest TikTok SMM Panel Service in Thailand from", excerpt: "Welcome to the most complete guide on TikTok SMM Panels! If you want to improve your TikTok presence, gain more followers, likes, views, and comments,...", image: "/design/smm-panel-services.webp" },
-  { date: "Sunday, 08 Mar 2026", title: "Complete Guideline to Buy the Best and Cheapest Facebook SMM Panel Service in Bangladesh", excerpt: "Are you struggling to make your Facebook posts viral? A Facebook SMM panel might be your secret weapon! Here is the most complete guidance about the F...", image: "/design/mask-group.webp" },
+  { date: "Sunday, 08 Mar 2026", title: "What is SMM Panel? Why SMM Panels are important in 2024?", excerpt: "In today's digital age, Social Media Marketing (SMM) is a fundamental part of any marketing strategy. A Social Media Marketing panel (SMM Panel) is a...", image: "/design/blog-1.png" },
+  { date: "Sunday, 08 Mar 2026", title: "Buy the Best and Cheapest TikTok SMM Panel Service in Thailand from", excerpt: "Welcome to the most complete guide on TikTok SMM Panels! If you want to improve your TikTok presence, gain more followers, likes, views, and comments,...", image: "/design/blog-2.png" },
+  { date: "Sunday, 08 Mar 2026", title: "Complete Guideline to Buy the Best and Cheapest Facebook SMM Panel Service in Bangladesh", excerpt: "Are you struggling to make your Facebook posts viral? A Facebook SMM panel might be your secret weapon! Here is the most complete guidance about the F...", image: "/design/blog-3.png" },
 ] as const;
 
 export const countries = [
