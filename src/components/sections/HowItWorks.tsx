@@ -9,9 +9,11 @@ const Arrow = () => (
   </svg>
 );
 
+const ROMAN = ["I", "II", "III", "IV", "V"];
+
 export function HowItWorks() {
   return (
-    <section className="how section" id="how-it-works" data-qa="how">
+    <section className="how" id="how-it-works" data-qa="how">
       <div className="how__map" aria-hidden="true">
         <Image src="/design/world-map.svg" alt="" width={1400} height={1232} />
       </div>
@@ -19,25 +21,32 @@ export function HowItWorks() {
         <SectionHeading
           tag={howItWorks.tag}
           title={howItWorks.title}
+          highlight="Follow these easy steps."
           align="center"
           titleWidth={675}
+          capitalize
         />
         <div className="how__grid">
-          {howItWorks.steps.map((step) => (
+          {howItWorks.steps.map((step, i) => (
             <article className="step-card" key={step.n}>
-              <div className="step-card__num">{step.n}</div>
+              <span className="step-card__num">{ROMAN[i]}</span>
               <div className="step-card__body">
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
               </div>
-              <a className={`step-card__action ${step.tone === "light" ? "is-light" : ""}`} href="#signup">
+              <a
+                className={`step-card__action ${step.tone === "light" ? "is-filled" : ""}`}
+                href="#signup"
+              >
                 {step.n === 1 ? <Image src="/design/lock.svg" alt="" width={16} height={16} /> : null}
                 <span>{step.action}</span>
               </a>
             </article>
           ))}
         </div>
-        <Button href="#signup" icon={<Arrow />}>{howItWorks.cta}</Button>
+        <Button href="#signup" width={170} icon={<Arrow />}>
+          {howItWorks.cta}
+        </Button>
       </div>
     </section>
   );

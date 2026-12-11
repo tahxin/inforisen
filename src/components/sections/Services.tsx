@@ -19,12 +19,13 @@ export function Services() {
   const bottom = serviceTabs.slice(6);
 
   return (
-    <section className="services section" id="services" data-qa="services">
-      <div className="services__divider" />
+    <section className="services" id="services" data-qa="services">
+      <div className="services__divider" aria-hidden="true" />
       <div className="container-page services__inner">
         <SectionHeading
           tag={servicesSection.tag}
           title={servicesSection.title}
+          highlight="SMM Panel Services"
           description={servicesSection.description}
           align="center"
           titleWidth={879}
@@ -67,13 +68,18 @@ export function Services() {
             </div>
           </div>
 
-          <div className="service-showcase" role="tabpanel" id="service-panel" aria-labelledby={`tab-${active}`}>
-            <div className="service-showcase__media">
+          <div
+            className="service-showcase"
+            role="tabpanel"
+            id="service-panel"
+            aria-labelledby={`tab-${active}`}
+          >
+            <div className="service-showcase__media" aria-hidden="true">
               <Image
-                src="/design/smm-panel-services.webp"
-                alt={`${panel.title} illustration`}
-                width={1920}
-                height={1275}
+                src="/design/services-media.webp"
+                alt=""
+                width={1160}
+                height={1118}
                 className="service-showcase__img"
               />
             </div>
@@ -82,20 +88,23 @@ export function Services() {
                 <h3>{panel.title}</h3>
                 <p>{panel.body}</p>
               </div>
-              <a className="service-showcase__link" href="#signup">
-                <span>{panel.cta}</span>
-                <Arrow />
-              </a>
+              <Button
+                href="#signup"
+                width={250}
+                className="service-showcase__cta"
+                icon={<Arrow />}
+              >
+                {panel.cta}
+              </Button>
             </div>
           </div>
         </div>
 
-        <Button href="#payment-methods" icon={<Arrow />}>
+        <Button href="#payment-methods" width={298} icon={<Arrow />}>
           {servicesSection.cta}
         </Button>
       </div>
-      <div className="services__divider" />
+      <div className="services__divider" aria-hidden="true" />
     </section>
   );
 }
-
