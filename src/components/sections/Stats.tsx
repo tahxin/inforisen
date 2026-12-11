@@ -18,29 +18,34 @@ const Arrow = () => (
 );
 
 export function Stats() {
+  const rows = [stats.slice(0, 4), stats.slice(4)];
   return (
     <section className="stats" data-qa="stats">
-      <div className="stats__star stats__star--left" aria-hidden="true">
+      <div className="stats__glow stats__glow--left" aria-hidden="true">
         <Image src="/design/star-2.svg" alt="" width={723} height={672} />
       </div>
-      <div className="stats__star stats__star--right" aria-hidden="true">
+      <div className="stats__glow stats__glow--right" aria-hidden="true">
         <Image src="/design/star-2.svg" alt="" width={723} height={672} />
       </div>
       <div className="container-page stats__inner">
-        <div className="stats__grid">
-          {stats.map((s) => (
-            <div className="stat-card" key={s.label}>
-              <div className="stat-card__icon">
-                <Image src={ICONS[s.icon]} alt="" width={50} height={50} />
-              </div>
-              <div className="stat-card__text">
-                <p className="stat-card__label">{s.label}</p>
-                <p className="stat-card__value">{s.value}</p>
-              </div>
+        <div className="stats__rows">
+          {rows.map((row) => (
+            <div className="stats__row" key={row[0].label}>
+              {row.map((s) => (
+                <div className="stat-card" key={s.label}>
+                  <div className="stat-card__icon">
+                    <Image src={ICONS[s.icon]} alt="" width={50} height={50} />
+                  </div>
+                  <div className="stat-card__text">
+                    <p className="stat-card__label">{s.label}</p>
+                    <p className="stat-card__value">{s.value}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           ))}
         </div>
-        <Button href="#services" icon={<Arrow />}>
+        <Button href="#services" width={280} icon={<Arrow />}>
           Starting Prices
         </Button>
       </div>

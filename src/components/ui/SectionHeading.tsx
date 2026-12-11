@@ -4,20 +4,37 @@ import { Sparkles } from "./Sparkles";
 type Props = {
   tag: string;
   title: string;
+  /** Substring of `title` rendered in the brand orange. */
+  highlight?: string;
   description?: string;
   align?: "center" | "left";
   titleWidth?: number;
   descWidth?: number;
+  capitalize?: boolean;
   className?: string;
 };
+
+function Title({ title, highlight }: { title: string; highlight?: string }) {
+  if (!highlight || !title.includes(highlight)) return <>{title}</>;
+  const [before, ...rest] = title.split(highlight);
+  return (
+    <>
+      {before}
+      <span className="accent">{highlight}</span>
+      {rest.join(highlight)}
+    </>
+  );
+}
 
 export function SectionHeading({
   tag,
   title,
+  highlight,
   description,
   align = "center",
   titleWidth,
   descWidth,
+  capitalize = false,
   className,
 }: Props) {
   const center = align === "center";
@@ -36,10 +53,10 @@ export function SectionHeading({
       </div>
       <div className={cn("flex flex-col gap-4", center && "items-center")}>
         <h2
-          className="section-title"
+          className={cn("section-title", capitalize && "section-title--caps")}
           style={{ maxWidth: titleWidth ? `${titleWidth}px` : undefined }}
         >
-          {title}
+          <Title title={title} highlight={highlight} />
         </h2>
         {description ? (
           <p

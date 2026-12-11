@@ -13,7 +13,16 @@ export function Hero() {
           <div className="hero__copy">
             <div className="hero__title-wrap">
               <span className="eyebrow-tag">{hero.tag}</span>
-              <h1 className="hero__h1">{hero.title}</h1>
+              <h1 className="hero__h1">
+                {hero.titleLines.map((line) => (
+                  <span
+                    key={line.text}
+                    className={line.accent ? "hero__h1-line accent" : "hero__h1-line"}
+                  >
+                    {line.text}
+                  </span>
+                ))}
+              </h1>
             </div>
             <div className="hero__sub">
               {hero.lines.map((line) => (
@@ -22,10 +31,15 @@ export function Hero() {
             </div>
           </div>
           <div className="hero__actions">
-            <Button href="#signup" icon={<Image src="/design/lock.svg" alt="" width={16} height={16} />}>
+            <Button
+              href="#signup"
+              width={206}
+              iconPosition="start"
+              icon={<Image src="/design/lock.svg" alt="" width={16} height={16} />}
+            >
               {hero.primaryCta}
             </Button>
-            <Button href="#signup" variant="secondary">
+            <Button href="#signup" variant="secondary" width={200}>
               {hero.secondaryCta}
             </Button>
           </div>

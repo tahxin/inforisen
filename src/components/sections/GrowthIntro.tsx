@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { growth } from "@/content/home";
 import { Button } from "@/components/ui/Button";
 
@@ -7,26 +8,31 @@ const Arrow = () => (
   </svg>
 );
 
+/** Decorative stars positioned exactly as in the Figma growth frame. */
 const STARS = [
-  { size: 14, top: "8%", left: "52%" },
-  { size: 21, top: "88%", left: "6%" },
-  { size: 56, top: "72%", left: "28%" },
-  { size: 28, top: "48%", left: "40%" },
-  { size: 16, top: "28%", left: "12%" },
-  { size: 28, top: "70%", left: "62%" },
-  { size: 14, top: "44%", left: "78%" },
-  { size: 14, top: "28%", left: "92%" },
-];
+  { id: "s1", size: 14, left: "51.875%", top: 25 },
+  { id: "s2", size: 21, left: "6.615%", top: 328 },
+  { id: "s3", size: 56, left: "25.781%", top: 300 },
+  { id: "s4", size: 28, left: "38.486%", top: 189 },
+  { id: "s5", size: 16, left: "12.973%", top: 98 },
+  { id: "s6", size: 28, left: "59.010%", top: 272 },
+  { id: "s7", size: 14, left: "74.367%", top: 173 },
+  { id: "s8", size: 14, left: "92.708%", top: 106 },
+] as const;
 
 export function GrowthIntro() {
   return (
     <section className="growth" id="about" data-qa="growth">
       <div className="growth__stars" aria-hidden="true">
-        {STARS.map((s, i) => (
-          <span
-            key={`${s.left}-${s.top}`}
+        {STARS.map((s) => (
+          <Image
+            key={s.id}
+            src="/design/sparkling-3.svg"
+            alt=""
+            width={s.size}
+            height={s.size}
             className="growth__star"
-            style={{ width: s.size, height: s.size, top: s.top, left: s.left, animationDelay: `${i * 0.35}s` }}
+            style={{ left: s.left, top: s.top, width: s.size, height: s.size }}
           />
         ))}
       </div>
