@@ -91,8 +91,8 @@ export function PaymentStrip() {
             <Image
               src="/design/pay-eps-logo.svg"
               alt="EPS"
-              width={183}
-              height={57}
+              width={200}
+              height={108}
               className="pay-strip-badge__eps-img"
             />
           </div>
