@@ -41,27 +41,27 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-2",
+        "flex flex-col gap-2 w-full",
         center ? "items-center text-center" : "items-start text-left",
         className,
       )}
       style={{ maxWidth: "100%" }}
     >
-      <div className={cn("flex flex-col gap-2", center && "items-center")}>
+      <div className={cn("flex flex-col gap-2 w-full", center && "items-center")}>
         <Sparkles />
         <span className="eyebrow-tag">{tag}</span>
       </div>
-      <div className={cn("flex flex-col gap-4", center && "items-center")}>
+      <div className={cn("flex flex-col gap-4 w-full", center && "items-center")}>
         <h2
           className={cn("section-title", capitalize && "section-title--caps")}
-          style={{ maxWidth: titleWidth ? `${titleWidth}px` : undefined }}
+          style={{ maxWidth: titleWidth ? `${titleWidth}px` : undefined, width: "100%" }}
         >
           <Title title={title} highlight={highlight} />
         </h2>
         {description ? (
           <p
             className="section-body"
-            style={{ maxWidth: descWidth ? `${descWidth}px` : undefined }}
+            style={{ maxWidth: descWidth ? `${descWidth}px` : undefined, width: "100%" }}
           >
             {description}
           </p>
