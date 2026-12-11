@@ -10,6 +10,11 @@ export const navLinks = [
 export const hero = {
   tag: "World's #1 SMM PANEL",
   title: "World's Best and Cheapest SMM Panel Services Provider",
+  titleLines: [
+    { text: "World's Best and" },
+    { text: "Cheapest SMM Panel", accent: true },
+    { text: "Services Provider" },
+  ],
   lines: [
     "4,562+ services across 12 platforms. 2.4M+ orders delivered. Starting at $0.01/1K. Orders begin in 1 minute.",
     "Special Offer: Deposit $100 and get a 5% Bonus instantly.",
@@ -129,7 +134,8 @@ export const servicePanels: Record<string, { title: string; body: string; cta: s
 
 export const howItWorks = {
   tag: "How does SMM Panel Work?",
-  title: "Want to start placing orders on our panel? Follow these easy steps.",
+  title:
+    "Want to start placing orders on our panel? \nFollow these easy steps.",
   cta: "Get Started",
   steps: [
     { n: 1, title: "Sign Up", body: "Sign up with your email in under 2 minutes. No verification delays, no setup fees.", action: "Sign Up Now", tone: "light" },
@@ -142,7 +148,8 @@ export const howItWorks = {
 
 export const paymentMethods = {
   tag: "Payment Methods",
-  title: "10+ Payment Methods Available For International User and Local Users",
+  title:
+    "10+ Payment Methods Available \nFor International User and Local Users",
   body: "Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, Upay, OK Wallet, Tap, Islamic Wallet, CellFin, MTB, CityTouch, Dmoney, MCash, DBL Nexus, and MeghnaPlay — all accepted. Every transaction is verified through Pay Station and EPS gateways.",
   cta: "Create An Account",
 };
