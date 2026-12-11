@@ -26,8 +26,8 @@ export const hero = {
 export const growth = {
   tag: "Global Leader in SMM",
   title: "#1 Global Growth Platform™",
-  lead: "Join us today, and let's take your social media expertise to the next level!",
-  body: "We started as a wholesale SMM panel built for resellers. We grew into a platform trusted by creators, agencies, and brands across 20+ countries, with one dashboard, fast delivery, and pricing that actually leaves room for profit.",
+  lead: "Join us today, and let's take \nyour social media expertise \nto the next level!",
+  body: "We started as a wholesale SMM panel built for resellers. We grew into a platform trusted by creators, agencies, and brands across 20+ countries, \nwith one dashboard, fast delivery, and pricing that actually leaves room for profit.",
   cta: "Get In Touch",
 };
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { footer } from "@/content/home";
+import { Logo } from "@/components/ui/Logo";
 
 const socials = [
   { name: "Facebook", src: "/design/3d-icon-facebook.png" },
@@ -41,7 +42,7 @@ export function Footer() {
       <div className="container-page footer__inner">
         <div className="footer__top">
           <div className="footer__brand">
-            <div className="footer__logo">Inforisen</div>
+            <Logo />
             <p className="footer__blurb">{footer.blurb}</p>
           </div>
           <div className="footer__social-block">
@@ -117,16 +118,15 @@ export function Footer() {
       {/* Bottom Giant Glowing Wordmark + 6 Glass Shelves */}
       <div className="footer__wordmark footer__wordmark--animated" aria-hidden="true">
         <div className="footer__wordmark-container">
-          {WORDMARK_LETTERS.map((letter, idx) => (
+          {WORDMARK_LETTERS.map((letter) => (
             <div
               key={letter.src}
               className="footer__wordmark-letter-wrapper"
               style={{
                 left: `${(letter.left / 1094.92) * 100}%`,
-                top: `${letter.top}px`,
+                top: `${(letter.top / 190.84) * 100}%`,
                 width: `${(letter.width / 1094.92) * 100}%`,
-                height: `${letter.height}px`,
-                animationDelay: `${idx * 100}ms`,
+                height: `${(letter.height / 190.84) * 100}%`,
               }}
             >
               <Image
