@@ -16,7 +16,10 @@
     "nextjs/no-img-element": "off",
     "import/no-unassigned-import": "off",
     "unicorn/filename-case": "off",
-    "unicorn/no-null": "off"
+    "unicorn/no-null": "off",
+    "react-perf/jsx-no-new-object-as-prop": "off",
+    "react-perf/jsx-no-jsx-as-prop": "off",
+    "react-perf/jsx-no-new-function-as-prop": "off"
   },
   "ignorePatterns": [".next/**", "node_modules/**", "public/**", "docs/qa/**", "next-env.d.ts"]
 }
