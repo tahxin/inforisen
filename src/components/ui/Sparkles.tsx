@@ -1,19 +1,24 @@
+import Image from "next/image";
+
 const SPARKLES = [
-  { id: "a", size: 10 },
-  { id: "b", size: 20 },
-  { id: "c", size: 30 },
-  { id: "d", size: 20 },
-  { id: "e", size: 10 },
+  { id: "a", size: 10, src: "/design/sparkling-5.svg" },
+  { id: "b", size: 20, src: "/design/sparkling-3.svg" },
+  { id: "c", size: 30, src: "/design/sparkling-1.svg" },
+  { id: "d", size: 20, src: "/design/sparkling-3.svg" },
+  { id: "e", size: 10, src: "/design/sparkling-5.svg" },
 ] as const;
 
 export function Sparkles({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-[2px] ${className}`} aria-hidden="true">
+    <div className={`sparkle-row ${className}`} aria-hidden="true">
       {SPARKLES.map((s) => (
-        <span
+        <Image
           key={s.id}
-          className="sparkle-diamond"
-          style={{ width: s.size, height: s.size }}
+          src={s.src}
+          alt=""
+          width={s.size}
+          height={s.size}
+          className="sparkle-row__star"
         />
       ))}
     </div>

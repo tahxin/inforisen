@@ -79,7 +79,28 @@ export function Header() {
                 setTheme((t) => (t === "dark" ? "light" : "dark"));
               }}
             >
-              <span className="theme-toggle__knob" />
+              <span className="theme-toggle__scene" aria-hidden="true" />
+              <span className="theme-toggle__knob">
+                <svg className="theme-toggle__sun" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.2" fill="#F5A623" />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="8.2"
+                    fill="none"
+                    stroke="#F5A623"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeDasharray="1.5 3.05"
+                  />
+                </svg>
+                <svg className="theme-toggle__moon" width="17" height="17" viewBox="0 0 17 17" aria-hidden="true">
+                  <path
+                    d="M13.6 10.3A5.9 5.9 0 0 1 7.7 4.4 5.9 5.9 0 1 0 13.6 10.3Z"
+                    fill="#3a3330"
+                  />
+                </svg>
+              </span>
             </button>
             <button
               type="button"
